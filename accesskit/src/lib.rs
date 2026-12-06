@@ -1083,6 +1083,9 @@ fn value_at(values: &[PropertyValue], index: u8) -> &PropertyValue {
 
 impl PartialEq for Properties {
     fn eq(&self, other: &Self) -> bool {
+        if self.values.is_empty() && other.values.is_empty() {
+            return true;
+        }
         self.indices
             .0
             .iter()
